@@ -1,0 +1,40 @@
+--- 1 page
+<h1>CloudChai chai shop</h1>
+--- 2 quadlet file
+[Unit]
+Description=Chai shop web server
+
+[Container]
+Image=docker.io/library/nginx:alpine
+ContainerName=web68
+PublishPort=8068:80
+Volume=%h/lab68/site:/usr/share/nginx/html:ro,Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
+--- 3 daemon-reload + start
+active
+--- 4 test
+<h1>CloudChai chai shop</h1>
+[200]
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+--- podman logs
+2026/12/25 15:40:02 [notice] 1#1: start worker process 28
+fec0::5054:ff:fe00:122 - - [25/Dec/2026:15:40:05 +0000] "GET / HTTP/1.1" 200 29 "-" "curl/8.18.0" "-"
+--- 5 crash test: kill the main process
+MainPID=58630
+NRestarts=0
+active
+NRestarts=1
+<h1>CloudChai chai shop</h1>
+--- 6 change the page, no restart
+<h1>New menu</h1>
+--- is-enabled
+generated
+--- linger (read only)
+Linger=no
+--- cleanup

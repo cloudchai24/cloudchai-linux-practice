@@ -11,6 +11,7 @@ Small scripts that make the same files you see in the videos, so you can type al
 | 34. Processes | `helper.py`, `shop.py`, `backup.sh`, `burn.sh` | small programs to make a zombie, practise signals and jobs, and use nice (in `lesson-34`) |
 | 37. Logs, journalctl, rsyslog and logrotate | `shop.py`, `shop.service` | a pretend shop that writes orders to the log (in `lesson-37`) |
 | 41. Swap | `report.py` | a program that needs 300 MB of memory (in `lesson-41`) |
+| 68. Container lab | `rocky-lab-full.txt`, `rocky-quadlet.txt`, `ubuntu-lab-full.txt`, `ubuntu-quadlet.txt` | Container lab: Nginx service (Podman/Quadlet) (in `lesson-68`) |
 | 74. Troubleshooting lab | `lab.sh` | builds a working nginx shop and breaks it four ways (in `lesson-74`) |
 | 75. The capstone brief and runbook | `shopcheck.sh` | checks the 20 requirements of the capstone server (in `lesson-75`) |
 | 76. Capstone, server, users and permissions | `shopcheck.sh` | the same check script (in `lesson-76`) |
