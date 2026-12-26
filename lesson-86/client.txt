@@ -1,0 +1,115 @@
+
+[client]$ smbclient //10.85.0.2/shop -U omar -c ls   steps: 
+Password for [WORKGROUP\omar]:
+session setup failed: NT_STATUS_LOGON_FAILURE
+
+[client]$ smbclient //10.85.0.2/shop -U zoe -c ls   steps: 
+Password for [WORKGROUP\zoe]:
+tree connect failed: NT_STATUS_ACCESS_DENIED
+
+[client]$ smbclient -L 10.85.0.2 -N   steps: 
+Anonymous login successful
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	shop            Disk      
+	IPC$            IPC       IPC Service (Samba 4.24.5)
+SMB1 disabled -- no workgroup available
+
+[client]$ smbclient //10.85.0.2/shop -U maya -c ls   steps: 
+Password for [WORKGROUP\maya]:
+  .                                   D        0  Sat Dec 26 06:15:42 2026
+  ..                                  D        0  Sat Dec 26 06:15:42 2026
+  prices.txt                          N       17  Sat Dec 26 06:15:42 2026
+
+		474095688 blocks of size 1024. 385763616 blocks available
+[filesrv]$ sudo smbpasswd -a omar
+New SMB password:
+Retype new SMB password:
+Added user omar.
+
+[client]$ smbclient //10.85.0.2/shop -U omar -c ls   steps: 
+Password for [WORKGROUP\omar]:
+  .                                   D        0  Sat Dec 26 06:15:42 2026
+  ..                                  D        0  Sat Dec 26 06:15:42 2026
+  prices.txt                          N       17  Sat Dec 26 06:15:42 2026
+
+		474095688 blocks of size 1024. 385758512 blocks available
+
+[client]$ smbclient //10.85.0.2/shop -U maya   steps: ls;get prices.txt;put /etc/hostname new.txt;ls
+Password for [WORKGROUP\maya]:
+Try "help" to get a list of possible commands.
+smb: \> ls
+  .                                   D        0  Sat Dec 26 06:15:42 2026
+  ..                                  D        0  Sat Dec 26 06:15:42 2026
+  prices.txt                          N       17  Sat Dec 26 06:15:42 2026
+
+		474095688 blocks of size 1024. 385752324 blocks available
+smb: \> get prices.txt
+getting file \prices.txt of size 17 as prices.txt (8.3 KiloBytes/sec) (average 8.3 KiloBytes/sec)
+smb: \> put /etc/hostname new.txt
+putting file /etc/hostname as \new.txt (1.4 kB/s) (average 1.4 kB/s)
+smb: \> ls
+  .                                   D        0  Sat Dec 26 06:16:31 2026
+  ..                                  D        0  Sat Dec 26 06:16:31 2026
+  prices.txt                          N       17  Sat Dec 26 06:15:42 2026
+  new.txt                             A        7  Sat Dec 26 06:16:31 2026
+
+		474095688 blocks of size 1024. 385747708 blocks available
+smb: \> exit
+
+[filesrv]$ ls -l /srv/shop
+total 8
+-rwxr--r-- 1 maya shop  7 Dec 26 06:16 new.txt
+-rw-rw-r-- 1 root shop 17 Dec 26 06:15 prices.txt
+
+[filesrv]$ sudo pdbedit -L
+zoe:1002:
+maya:1000:
+sam:1001:
+omar:1003:
+
+[filesrv]$ sudo smbstatus -b
+
+Samba version 4.24.5
+PID     Username     Group        Machine                                   Protocol Version  Encryption           Signing              
+----------------------------------------------------------------------------------------------------------------------------------------
+343     maya         maya         10.85.0.3 (ipv4:10.85.0.3:38728)          SMB3_11           -                    partial(AES-128-CMAC)
+
+[filesrv]$ sudo smbstatus -S
+
+Service      pid     Machine       Connected at                     Encryption   Signing     
+---------------------------------------------------------------------------------------------
+shop         343     10.85.0.3     Sat Dec 26 06:16:33 2026 UTC     -            -           
+
+Teapot 12, Cup 5
+rc=2
+Unable to apply new capability set.
+cifs-utils:
+  Installed: 2:7.4-1ubuntu0.26.04.4
+  Candidate: 2:7.4-1ubuntu0.26.04.4
+
+[filesrv]$ dnf -q provides '*/firewalld/services/samba.xml' 2>/dev/null | head
+firewalld-2.4.3-4.el10_2.noarch : A firewall daemon with D-Bus interface providing a dynamic firewall
+Repo        : baseos
+Matched from:
+Filename    : /usr/lib/firewalld/services/samba.xml
+
+
+[filesrv]$ dnf -q install -y firewalld policycoreutils-python-utils selinux-policy-targeted setools-console >/dev/null 2>&1; cat /usr/lib/firewalld/services/samba.xml; grep -r samba_export_all_rw /usr/share/selinux/ /var/lib/selinux -l 2>/dev/null | head -3
+<?xml version="1.0" encoding="utf-8"?>
+<service>
+  <short>Samba</short>
+  <description>This option allows you to access and participate in Windows file and printer sharing networks. You need the samba package installed for this option to be useful.</description>
+  <include service="samba-client"/>
+  <port protocol="tcp" port="139"/>
+  <port protocol="tcp" port="445"/>
+</service>
+/var/lib/selinux/targeted/active/policy.kern
+/var/lib/selinux/targeted/active/policy.linked
+[Samba]
+title=LanManager-like file and printer server for Unix
+description=The Samba software suite is a collection of programs that implements the SMB/CIFS protocol for unix systems, allowing you to serve files and printers to Windows, NT, OS/2 and DOS clients. This protocol is sometimes also referred to as the LanManager or NetBIOS protocol.
+ports=137,138/udp|139,445/tcp
+/etc/ufw/applications.d/samba:[Samba]
+samba: /etc/ufw/applications.d/samba

@@ -25,6 +25,8 @@ Small scripts that make the same files you see in the videos, so you can type al
 | 90. Performance profiles with tuned | `chai-web/tuned.conf`, `mine/tuned.conf` | your own tuned profile, and one answer to the practical part (in `lesson-90`) |
 | 91. Certificates and TLS | `san.ext` | the two extra lines (names, not a CA) used when the practice CA signs the shop certificate (in `lesson-91`) |
 | 92. A real web server: nginx and Apache | `chai.conf`, `chai-apache.conf`, `app.py`, `tea-cake.conf` | three sites in nginx, the same in Apache, the small program behind the proxy, and one answer to the practical part (in `lesson-92`) |
+| 95. WireGuard VPN | `wg-lab.sh`, `wg0-server-a.conf`, `wg0-server-b.conf` | WireGuard VPN lab scripts (in `lesson-95`) |
+| 96. Python for administrators | `access.log`, `loginfo.py` | Python for administrators log analysis (in `lesson-96`) |
 
 ## Lessons with their own folder
 

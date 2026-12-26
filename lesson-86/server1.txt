@@ -1,0 +1,49 @@
+
+[filesrv]$ sudo grep omar /etc/passwd
+omar:x:1003:1004::/home/omar:/bin/bash
+
+[filesrv]$ id omar
+uid=1003(omar) gid=1004(omar) groups=1004(omar),1000(shop)
+
+[filesrv]$ sudo testparm -s
+Load smb config files from /etc/samba/smb.conf
+Loaded services file OK.
+Weak crypto is allowed by GnuTLS (e.g. NTLM as a compatibility fallback)
+
+Server role: ROLE_STANDALONE
+
+# Global parameters
+[global]
+	server role = standalone server
+	idmap config * : backend = tdb
+
+
+[shop]
+	force group = shop
+	path = /srv/shop
+	read only = No
+	valid users = @shop
+
+[filesrv]$ rpm -q samba samba-client
+samba-4.24.5-102.el10_3.aarch64
+samba-client-4.24.5-102.el10_3.aarch64
+
+[filesrv]$ sed "s/read only/read onlyy/" /etc/samba/smb.conf > /tmp/bad.conf; testparm -s /tmp/bad.conf
+Load smb config files from /tmp/bad.conf
+Unknown parameter encountered: "read onlyy"
+Ignoring unknown parameter "read onlyy"
+Loaded services file OK.
+Weak crypto is allowed by GnuTLS (e.g. NTLM as a compatibility fallback)
+
+Server role: ROLE_STANDALONE
+
+# Global parameters
+[global]
+	server role = standalone server
+	idmap config * : backend = tdb
+
+
+[shop]
+	force group = shop
+	path = /srv/shop
+	valid users = @shop

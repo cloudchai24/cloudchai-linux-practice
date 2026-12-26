@@ -1,0 +1,38 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+smbclient is already the newest version (2:4.23.6+dfsg-1ubuntu2.8).
+Solving dependencies...
+0 upgraded, 0 newly installed, 0 to remove and 26 not upgraded.
+Provides: samba-client
+client
+
+Booleans: 1
+   samba_export_all_rw
+   samba_export_all_ro
+   samba_export_all_rw
+allow nmbd_t nmbd_t:capability dac_read_search; [ samba_export_all_rw ]:True
+allow nmbd_t non_security_file_type:dir { add_name create getattr ioctl link lock open read remove_name rename reparent rmdir search setattr unlink watch watch_reads write }; [ samba_export_all_rw ]:True
+allow nmbd_t non_security_file_type:dir { add_name getattr ioctl lock open read remove_name search write }; [ samba_export_all_rw ]:True
+allow nmbd_t non_security_file_type:dir { add_name getattr ioctl lock open read remove_name search write }; [ samba_export_all_rw ]:True
+allow nmbd_t non_security_file_type:file { append create getattr ioctl link lock open read rename setattr unlink watch watch_reads write }; [ samba_export_all_rw ]:True
+/srv/shop	system_u:object_r:var_t:s0
+/usr/lib/systemd/system/smb.service
+[Unit]
+Description=Samba SMB Daemon
+Documentation=man:smbd(8) man:samba(7) man:smb.conf(5)
+Wants=network-online.target
+After=network.target network-online.target nmb.service winbind.service
+
+[Service]
+Type=notify
+PIDFile=/run/smbd.pid
+LimitNOFILE=16384
+EnvironmentFile=-/etc/sysconfig/samba
+ExecStart=/usr/sbin/smbd --foreground --no-process-group $SMBDOPTIONS
+ExecReload=/bin/kill -HUP $MAINPID
+LimitCORE=infinity
+Environment=KRB5CCNAME=FILE:/run/samba/krb5cc_samba
+
+[Install]
+WantedBy=multi-user.target
