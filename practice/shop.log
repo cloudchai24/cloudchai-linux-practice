@@ -1,0 +1,10 @@
+06:00:01 INFO shop started
+06:12:40 INFO order 1041 paid
+06:15:09 Error: printer not found
+06:31:22 INFO order 1042 paid
+07:02:55 ERROR database: connection lost
+07:02:56 INFO trying again
+07:02:58 INFO database: connected
+08:20:13 INFO order 1043 paid
+08:44:30 error in template menu.html
+09:10:05 INFO order 1044 paid

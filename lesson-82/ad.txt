@@ -1,0 +1,5 @@
+Junior Linux administrator wanted.
+You manage Linux servers (RHEL or Ubuntu), users and permissions,
+LVM storage, firewalld, SELinux basics and systemd services.
+Bash scripting and Ansible are a plus. Containers with Podman. Git.
+Kubernetes and Terraform experience is welcome.

@@ -1,0 +1,15 @@
+# shop.service - runs /opt/shop/shop.py as a service, so you have something to read in the logs.
+# Used by video 37 (Logs). This changes your system: use it only on a practice server.
+#   sudo mkdir -p /opt/shop && sudo cp shop.py /opt/shop/ && sudo chmod +x /opt/shop/shop.py
+#   sudo cp shop.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now shop
+#   sudo journalctl -u shop -f        (remove it later: sudo systemctl disable --now shop)
+[Unit]
+Description=Pretend shop that writes orders to the log
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/shop/shop.py
+SyslogIdentifier=shop
+
+[Install]
+WantedBy=multi-user.target
