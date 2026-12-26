@@ -1,0 +1,24 @@
+# 60-bond.yaml : lesson 88, example for netplan (Ubuntu Server 26.04).
+# Bond bond0 (two cards), VLAN 10 on the bond, and bridge br0 on the VLAN.
+# Change the card names enp1s0 and enp2s0 and the addresses first (these are documentation addresses).
+# Then: sudo cp 60-bond.yaml /etc/netplan/ ; sudo chmod 600 /etc/netplan/60-bond.yaml ; sudo netplan try
+network:
+  version: 2
+  ethernets:
+    enp1s0: {}
+    enp2s0: {}
+  bonds:
+    bond0:
+      interfaces: [enp1s0, enp2s0]
+      addresses: [192.0.2.10/24]
+      parameters:
+        mode: active-backup
+        mii-monitor-interval: 100
+  vlans:
+    vlan10:
+      id: 10
+      link: bond0
+      addresses: [203.0.113.1/24]
+  bridges:
+    br0:
+      interfaces: [vlan10]

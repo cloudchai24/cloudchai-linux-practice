@@ -1,0 +1,14 @@
+# zoe.ldif: one person for the directory (video 87, Central logins).
+# Tested with OpenLDAP 2.6 on Ubuntu Server 26.04. There is no password in this file.
+# Needs a directory with the entry ou=people,dc=example,dc=com. Use it only on a lab server.
+# Load it:  ldapadd -x -H ldap://ldap01.example.com -D cn=admin,dc=example,dc=com -W -f zoe.ldif
+dn: uid=zoe,ou=people,dc=example,dc=com
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Zoe Lind
+sn: Lind
+uid: zoe
+uidNumber: 20002
+gidNumber: 20001
+homeDirectory: /home/zoe
+loginShell: /bin/bash

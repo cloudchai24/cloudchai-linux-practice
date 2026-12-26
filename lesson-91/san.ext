@@ -1,0 +1,4 @@
+# san.ext: extra fields for the shop certificate (CloudChai Linux course, video 91).
+# subjectAltName = the names the certificate is valid for. Used with: openssl x509 -req ... -extfile san.ext
+subjectAltName=DNS:shop.example.com,DNS:www.example.com
+basicConstraints=CA:FALSE
